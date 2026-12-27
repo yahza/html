@@ -1,0 +1,94 @@
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --langit:#cfe0f3; --delft:#1f4496; --malam:#122a5e; --kamboja:#f4c63d; --lumut:#12382d; --paras:#c9d3da;
+  --pad:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--malam);background:#fff}
+h1,h2,h3{font-family:Anybody,system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.7vw,4.1rem);font-weight:750;font-stretch:112%;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;font-stretch:108%;letter-spacing:-.02em}
+h3{font-size:1.4rem;font-weight:650;font-stretch:105%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--kamboja);outline-offset:3px;box-shadow:0 0 0 3px var(--malam)}
+.wrap{max-width:90rem;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;z-index:2;background:#fff;padding:.75rem}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-block;font:600 1.0625rem/1.2 "Instrument Sans",sans-serif;color:#fff;background:var(--delft);border:0;padding:1rem 1.5rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--malam)}
+
+.top{background:var(--langit);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2rem;padding:1.25rem var(--pad)}
+.logo{display:flex;align-items:center;gap:.65rem;font:750 1.35rem/1 Anybody,sans-serif;font-stretch:112%;text-decoration:none;color:var(--delft)}
+.logo svg{height:2rem;fill:currentColor}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem}
+.top nav a{text-decoration:none;padding:.35rem 0;font-weight:500}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+.hero{background:var(--langit);min-height:calc(100svh - 5rem);display:flex;flex-direction:column;overflow:hidden}
+.hero-text{display:grid;grid-template-columns:1.9fr 1fr;gap:1.5rem 4rem;align-items:end;padding:clamp(1.5rem,4vh,3rem) var(--pad) 1.5rem}
+.hero-text p{font-size:1.2rem;line-height:1.45;margin-bottom:1.25rem;max-width:26rem}
+.scene{display:block;width:100%;flex:1 1 auto;height:24rem;min-height:24rem}
+.gate-r{transform:translateX(130px);animation:buka-r 1.8s .7s cubic-bezier(.7,0,.2,1) backwards}
+.gate-l{transform:translateX(-130px);animation:buka-l 1.8s .7s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes buka-r{from{transform:none}}
+@keyframes buka-l{from{transform:none}}
+
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem 4rem;padding-block:clamp(4.5rem,10vw,8.5rem)}
+.prose{max-width:38rem}
+.prose p+p{margin-top:1.1rem}
+.prose .lead{font-size:1.5rem;line-height:1.4;font-weight:500;color:var(--delft)}
+
+.services{background:var(--delft);color:#fff;padding-block:clamp(4rem,8vw,7rem)}
+.services h2{margin-bottom:3rem}
+.svc{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:.75rem 3rem;align-items:baseline;padding-block:1.75rem;border-top:2px solid #6d8bcb}
+.svc h3{font-size:clamp(2rem,4vw,3.4rem);font-weight:700;letter-spacing:-.02em}
+.svc p{max-width:28rem}
+.svc .for{color:#ffe08a}
+
+.yard{background:var(--lumut);color:#fff;padding-block:clamp(4rem,8vw,7rem)}
+.yard-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem 5rem;align-items:center}
+.yard h2+p{margin-top:1.5rem;max-width:32rem}
+.detail{margin-top:2.5rem;min-height:10.5rem;max-width:32rem}
+.detail h3{font-size:2rem;color:var(--kamboja);margin-bottom:.6rem}
+.detail p{font-size:1.2rem;line-height:1.5}
+.dir{text-align:center;padding-block:.6rem}
+.note{text-align:center;font-size:.95rem;color:#bcd3c9}
+.plan{display:grid;grid-template:"daja daja suci" 1fr "dauh natah dangin" 1.7fr "pintu paon lumbung" .9fr/1fr 1.5fr 1fr;gap:clamp(.6rem,1.8vw,1.25rem);aspect-ratio:1.12;padding:clamp(.7rem,2vw,1.4rem);border:8px solid var(--paras);background:#1d5a45}
+.plan button{font:600 clamp(.82rem,1.5vw,1.05rem)/1.2 "Instrument Sans",sans-serif;color:var(--malam);background:var(--paras);border:0;padding:.25rem;cursor:pointer;min-width:0}
+.plan button:hover{background:#fff}
+.plan .p-natah{background:none;color:#fff;border:2px dashed #7fb09b}
+.plan .p-natah:hover{background:#26705a}
+.plan button[aria-pressed=true]{background:var(--kamboja);color:var(--malam);border-color:var(--kamboja)}
+.p-daja{grid-area:daja}.p-suci{grid-area:suci}.p-dauh{grid-area:dauh}.p-natah{grid-area:natah}.p-dangin{grid-area:dangin}.p-pintu{grid-area:pintu}.p-paon{grid-area:paon}.p-lumbung{grid-area:lumbung}
+
+.process{padding-block:clamp(4.5rem,10vw,8rem)}
+/* tangga: tiap langkah naik satu undakan, seperti fasad */
+.process ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin-top:1rem;counter-reset:n}
+.process li{counter-increment:n;background:var(--langit);padding:1.25rem 1.1rem;min-height:calc(13rem + var(--s)*3rem);border-top:8px solid var(--delft)}
+.process li:nth-child(1){--s:0}.process li:nth-child(2){--s:1}.process li:nth-child(3){--s:2}.process li:nth-child(4){--s:3}.process li:nth-child(5){--s:4;background:var(--kamboja)}
+.process h3::before{content:counter(n) ". "}
+.process li p{margin-top:.6rem}
+
+.contact{background:var(--kamboja);padding-block:clamp(4rem,8vw,7rem)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.contact h2+p{margin-top:1.25rem;font-size:1.15rem;max-width:30rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;margin-top:2rem}
+dt{font-weight:600}dd{overflow-wrap:anywhere}
+form{display:grid;gap:1.1rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input,select,textarea{font:400 1.0625rem/1.4 "Instrument Sans",sans-serif;color:var(--malam);background:#fff;border:2px solid var(--malam);border-radius:0;padding:.75rem;width:100%}
+::placeholder{color:#5b6885}
+form .btn{justify-self:start}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:2rem}
+
+@media(max-width:820px){
+  .hero{min-height:0}
+  .hero-text,.about,.yard-grid,.contact-grid,.svc{grid-template-columns:1fr}
+  .top nav{gap:.25rem 1rem;font-size:clamp(.8rem,3.7vw,1rem)}
+  .detail{min-height:9rem}
+  .process ol{grid-template-columns:1fr;margin-top:2rem}
+  .process li{min-height:0;margin-right:calc((4 - var(--s))*7%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gate-l,.gate-r{animation:none}}
